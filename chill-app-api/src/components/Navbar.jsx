@@ -1,28 +1,34 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { logout } from "../store/redux/authSlice";
 
 export default function Navbar() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/login");
+  };
+
   return (
-    <nav>
+    <nav className="nav">
       <div className="nav-left">
-        <div className="logo">
-          {/* Link to Beranda */}
-          <Link to="/"><img src="/assets/Logo.png" alt="Logo" /></Link>
-        </div>
+        <Link to="/movies" className="nav-logo">
+          <img src="/assets/Logo.png" alt="Chill Logo" />
+        </Link>
         <div className="nav-links">
-          <a href="#">Series</a>
-          <a href="#">Film</a>
-          <a href="#">Daftar Saya</a>
+          <Link to="/movies">Movies</Link>
+          <Link to="/add-movie">Add Movie</Link>
+          <Link to="/task-movies">Task Movies</Link>
+          <Link to="/upload">Upload</Link>
         </div>
       </div>
 
       <div className="nav-right">
-        {/* Link to Masuk page */}
-        <Link to="/masuk">
-          <img className="profile-pic" src="/assets/ICON.png" alt="Profile" />
-        </Link>
-        <Link to="/task-movies">Task: Movies</Link>
-         <Link to="/task-movies-redux">Task: Movies (Redux)</Link>
-        <span className="dropdown-icon">▼</span>
+        <button type="button" className="btn-ghost" onClick={handleLogout}>
+          Logout
+        </button>
       </div>
     </nav>
   );

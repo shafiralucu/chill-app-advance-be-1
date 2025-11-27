@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import useBodyClass from "../hooks/useBodyClass";
+import api from "../services/api/api";
+
 
 export default function Masuk() {
   useBodyClass("masuk");

@@ -1,20 +1,29 @@
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
-dotenv.config();
-
-import moviesRouter from "./routes/movies.js"; // <-- make sure this file exists
 
 const app = express();
+
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-app.get("/health", (_req, res) => res.json({ ok: true }));
-
-// REST API
-app.use("/api", moviesRouter);
-
-const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => {
-  console.log(`API running on http://localhost:${PORT}`);
+// 🔴 TEMP: simple register endpoint
+app.post("/api/register", (req, res) => {
+  console.log("DEBUG /api/register body:", req.body);
+  return res.json({
+    message: "Temporary register OK",
+    body: req.body,
+  });
 });
+
+// fallback 404
+app.use((req, res) => {
+  res.status(404).json({ error: "Route not found" });
+});
+
+const PORT = 5000; // 👈 fixed port
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
+export default app;
