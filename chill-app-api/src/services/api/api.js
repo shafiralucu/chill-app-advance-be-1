@@ -1,8 +1,8 @@
 import axios from "axios";
 
-// 🔴 For now, hard-code the backend URL
+// use backend on port 5000
 const api = axios.create({
-  baseURL: "http://localhost:4000/api",
+  baseURL: "http://localhost:5000/api",
 });
 
 export default api;

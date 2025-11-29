@@ -40,7 +40,8 @@ export async function register(req, res) {
     });
   } catch (e) {
     console.error("register error:", e);
-    res.status(500).json({ error: "Server error" });
+    // 👇 TEMP: send the real error message to frontend
+    res.status(500).json({ error: e.message || "Server error" });
   }
 }
 
@@ -64,7 +65,12 @@ export async function verifyEmail(req, res) {
       [rows[0].id]
     );
 
+    const verifyUrl = `${process.env.BASE_URL}/api/verify-email?token=${token}`;
+console.log("VERIFY URL:", verifyUrl);
+
     res.json({ message: "Email Verified Successfully" });
+    await sendVerification(email, token);
+
   } catch (e) {
     console.error("verifyEmail error:", e);
     res.status(500).json({ error: "Server error" });
